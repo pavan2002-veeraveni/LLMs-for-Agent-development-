@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "name": "Practical LLM Agent Development Assessment",
+  "criteria": [
+    {"id":"ingestion","name":"Ingestion","task":"Task 1","weight":15,"max_score":15,"description":"Accept a repository, identify entry points, and execute safely."},
+    {"id":"rubric_engine","name":"Rubric engine","task":"Task 2","weight":20,"max_score":20,"description":"Use a validated machine-readable weighted rubric with criterion evidence."},
+    {"id":"multi_model","name":"Multi-model panel","task":"Task 3","weight":20,"max_score":20,"description":"Use two vendors and reconcile material disagreement."},
+    {"id":"report","name":"Report","task":"Task 4","weight":25,"max_score":25,"description":"Emit JSON and Markdown with score, evidence, and remediation."},
+    {"id":"guardrails","name":"Guardrails","task":"Task 5","weight":20,"max_score":20,"description":"Enforce budgets, step caps, timeouts, no-network candidate execution, and traces."}
+  ]
+}

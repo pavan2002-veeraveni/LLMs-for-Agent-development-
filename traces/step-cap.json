@@ -1,0 +1,29 @@
+[
+  {
+    "run_id": "trace-step-cap",
+    "sequence": 1,
+    "timestamp": "2026-12-30T18:17:16.127617+00:00",
+    "type": "provider_call_started",
+    "provider": "ok_grader",
+    "attempt": 1
+  },
+  {
+    "run_id": "trace-step-cap",
+    "sequence": 2,
+    "timestamp": "2026-12-30T18:17:16.127640+00:00",
+    "type": "provider_call_completed",
+    "provider": "ok_grader",
+    "attempt": 1,
+    "status": "validated",
+    "latency_ms": 5
+  },
+  {
+    "run_id": "trace-step-cap",
+    "sequence": 3,
+    "timestamp": "2026-12-30T18:17:16.127645+00:00",
+    "type": "step_cap_reached",
+    "provider": "ok_grader",
+    "limit": 1,
+    "hops_used": 1
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "run_id": "real-docker-network-isolation",
+    "sequence": 1,
+    "timestamp": "2026-12-30T18:23:09.724306+00:00",
+    "type": "sandbox_finished",
+    "status": "completed",
+    "command": [
+      "python",
+      "agent.py"
+    ],
+    "container_name": "assessment-sandbox-fe93570759a6",
+    "exit_code": 0,
+    "stdout": "NETWORK_BLOCKED: OSError: [Errno 101] Network is unreachable\n",
+    "stderr": "",
+    "duration_seconds": 0.71,
+    "timeout_seconds": 10,
+    "output_limit_bytes": 65536
+  }
+]

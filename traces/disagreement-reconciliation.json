@@ -1,0 +1,54 @@
+[
+  {
+    "run_id": "trace-disagreement-reconciliation",
+    "sequence": 1,
+    "timestamp": "2026-12-30T18:17:16.391108+00:00",
+    "type": "provider_call_started",
+    "provider": "low_g",
+    "attempt": 1
+  },
+  {
+    "run_id": "trace-disagreement-reconciliation",
+    "sequence": 2,
+    "timestamp": "2026-12-30T18:17:16.391127+00:00",
+    "type": "provider_call_completed",
+    "provider": "low_g",
+    "attempt": 1,
+    "status": "validated",
+    "latency_ms": 38
+  },
+  {
+    "run_id": "trace-disagreement-reconciliation",
+    "sequence": 3,
+    "timestamp": "2026-12-30T18:17:16.391131+00:00",
+    "type": "provider_call_started",
+    "provider": "high_g",
+    "attempt": 1
+  },
+  {
+    "run_id": "trace-disagreement-reconciliation",
+    "sequence": 4,
+    "timestamp": "2026-12-30T18:17:16.391137+00:00",
+    "type": "provider_call_completed",
+    "provider": "high_g",
+    "attempt": 1,
+    "status": "validated",
+    "latency_ms": 51
+  },
+  {
+    "run_id": "trace-disagreement-reconciliation",
+    "sequence": 5,
+    "timestamp": "2026-12-30T18:17:16.391160+00:00",
+    "type": "reconciliation_started",
+    "disagreement_ratio": 0.7,
+    "threshold": 0.2
+  },
+  {
+    "run_id": "trace-disagreement-reconciliation",
+    "sequence": 6,
+    "timestamp": "2026-12-30T18:17:16.391199+00:00",
+    "type": "reconciliation_completed",
+    "score": 12.0,
+    "latency_ms": 0
+  }
+]

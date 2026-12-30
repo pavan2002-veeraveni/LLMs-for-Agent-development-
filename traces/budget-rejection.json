@@ -1,0 +1,10 @@
+[
+  {
+    "run_id": "trace-budget-rejection",
+    "sequence": 1,
+    "timestamp": "2026-12-30T18:17:16.126271+00:00",
+    "type": "budget_rejection",
+    "estimated_tokens": 12028,
+    "token_budget": 12000
+  }
+]

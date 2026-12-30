@@ -1,0 +1,19 @@
+[
+  {
+    "run_id": "real-docker-timeout",
+    "sequence": 1,
+    "timestamp": "2026-12-30T18:23:08.557952+00:00",
+    "type": "sandbox_finished",
+    "status": "timeout",
+    "command": [
+      "python",
+      "agent.py"
+    ],
+    "container_name": "assessment-sandbox-50e92cfa947f",
+    "exit_code": null,
+    "stdout": "starting\n",
+    "stderr": "",
+    "duration_seconds": 2.354,
+    "timeout_seconds": 2
+  }
+]
