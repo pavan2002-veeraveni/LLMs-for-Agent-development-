@@ -117,6 +117,18 @@ def create_run(assessment_id: str, timeout: int = 60) -> dict:
         db.commit()
         payload = serialize_run(run)
 
+    if os.getenv("VERCEL"):
+        # Serverless functions freeze background subprocesses after returning,
+        # so execute the worker inline and return the persisted run state.
+        from .worker import run_worker
+
+        run_worker(payload["id"])
+        with SessionLocal() as db:
+            finished = db.get(Run, payload["id"])
+            if finished:
+                return serialize_run(finished)
+        return payload
+
     subprocess.Popen(
         [sys.executable, "-m", "app.worker", payload["id"]],
         cwd=str(Path(__file__).resolve().parents[1]),

@@ -2,7 +2,10 @@ from pathlib import Path
 import os
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA_DIR = Path(os.getenv("ASSESSMENT_DATA_DIR", ROOT / "data")).resolve()
+_DEFAULT_DATA_DIR = (
+    Path("/tmp/assessment-data") if os.getenv("VERCEL") else ROOT / "data"
+)
+DATA_DIR = Path(os.getenv("ASSESSMENT_DATA_DIR", _DEFAULT_DATA_DIR)).resolve()
 SUBMISSIONS_DIR = DATA_DIR / "submissions"
 REPORTS_DIR = DATA_DIR / "reports"
 TRACES_DIR = DATA_DIR / "traces"

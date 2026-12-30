@@ -12,3 +12,5 @@ data/
 reports/*
 !reports/.gitkeep
 *.db
+
+.vercel
