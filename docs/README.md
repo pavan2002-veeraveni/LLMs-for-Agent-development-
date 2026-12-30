@@ -6,6 +6,7 @@ Complete technical documentation for the **Assessment Agent (Topic 17 Capstone)*
 
 | Document | Contents |
 | --- | --- |
+| [PROJECT_DOCUMENT.md](./PROJECT_DOCUMENT.md) | **Complete end-to-end project document** (overview, requirements matrix, planning, architecture, API, model output handling, security, testing, results, limitations, ~300-word reflection, submission checklist) |
 | [01-system-design.md](./01-system-design.md) | High-level architecture, Mermaid component/sequence/ER diagrams, trust boundaries, sandbox isolation model |
 | [02-codebase-and-implementation.md](./02-codebase-and-implementation.md) | Exact repository layout, module-by-module implementation guide, scoring & reconciliation logic, environment variables |
 | [03-api-and-cli-reference.md](./03-api-and-cli-reference.md) | FastAPI REST API endpoints, status/error codes, `python -m app.cli` commands, frontend proxy contract |
