@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Working code (25) | Pass | CLI, FastAPI, worker, Docker sandbox, React UI, and Compose verified end-to-end |
 | Correctness of core technique (20) | Pass | Real Docker isolation, strict rubric engine, two-vendor panel with averaging & reconciliation, deterministic scoring |
-| Testing and evidence (15) | Pass | 46 automated tests (positive + negative paths, SDK adapters, worker/API/CLI edge cases) + live CLI/Docker/scan outputs |
+| Testing and evidence (15) | Pass | 48 automated tests (positive + negative paths, SDK adapters, worker/API/CLI/SSRF edge cases) + live CLI/Docker/scan outputs |
 | Robustness (15) | Pass | Retries, exponential backoff, timeouts + `docker rm -f`, output/upload/archive caps, quarantine, context-managed DB sessions |
 | Measurement (10) | Pass | Structured `metrics` JSON object + Markdown **Measurements** table |
 | Traceability (10) | Pass | Structured DB + JSONL traces; 6 real guardrail trace files in `traces/` |
@@ -43,16 +43,16 @@
 | Integration | `test_api_endpoints_and_error_paths` | `TestClient` upload validation, 404/409 handling, worker run, report downloads |
 | Integration | `test_cli_commands_end_to_end` | Runs `rubric`, `ingest`, `assess`, and `generate-traces` CLI subcommands |
 | Open-source provider | 5 tests in `test_assessment.py` | Base URL fail-fast, fenced JSON, zero API cost, invalid quarantine, 3-vendor panel, env selection |
-| Adapters & edge cases | 15 tests in `test_edge_cases_and_adapters.py` | Mocked `OpenAI`/`Anthropic`/`reconcile_openai` SDKs, threshold boundary, single-vendor survival, step cap before reconciliation, field truncation, absolute/drive-letter ZIP paths, entry priority, worker unknown/failed/no-Docker paths, API 413/404/500/CORS/headers, CLI `panel` |
+| Adapters & edge cases | 17 tests in `test_edge_cases_and_adapters.py` | Mocked `OpenAI`/`Anthropic`/`reconcile_openai` SDKs, threshold boundary, single-vendor survival, step cap before reconciliation, field truncation, absolute/drive-letter ZIP paths, entry priority, worker unknown/failed/no-Docker paths, API 413/404/500/CORS/headers, CLI `panel`, open-source URL scheme & malformed response quarantine, custom reconciler model label |
 
 ## Captured Verification Outputs
 
 ### 1. Backend Pytest Suite
 ```text
 platform win32 -- Python 3.13.15, pytest-8.3.5, pluggy-1.7.0
-collected 46 items
+collected 48 items
 ...
-======================== 46 passed, 1 warning in 2.92s ========================
+======================== 48 passed, 1 warning in 3.12s ========================
 ```
 *(The single warning is a Starlette `TestClient` deprecation notice from `anyio.abc.BlockingPortal`.)*
 

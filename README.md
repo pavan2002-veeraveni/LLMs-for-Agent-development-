@@ -1,6 +1,9 @@
 # Assessment Agent (Topic 17 Capstone)
 
-Full-stack agent assessment application built for the Topic 17 practical capstone: an auditable agent that ingests a candidate repository, executes it inside a hardened no-network Docker sandbox, grades it with a two-vendor LLM panel (OpenAI + Anthropic), reconciles disagreements above a threshold, emits deterministic JSON and Markdown reports with measurements, and records structured traces.
+Full-stack agent assessment application built for the Topic 17 practical capstone: an auditable agent that ingests a candidate repository, executes it inside a hardened no-network Docker sandbox, grades it with a multi-vendor LLM panel (OpenAI + Anthropic + optional self-hosted open-source endpoint), reconciles disagreements above a threshold, emits deterministic JSON and Markdown reports with measurements, and records structured traces.
+
+- **Live Deployment (Vercel):** https://assessment-agent-app-navy.vercel.app (API Docs: `/docs`)
+- **GitHub Repository:** https://github.com/pavan2002-veeraveni/LLMs-for-Agent-development-
 
 ## Architecture
 
@@ -98,12 +101,12 @@ Latest test output:
 
 ```text
 platform win32 -- Python 3.13.15, pytest-8.3.5, pluggy-1.7.0
-collected 46 items
+collected 48 items
 
 tests/test_assessment.py (31 tests: Tasks 1-5 core, guardrails, open-source provider, API, CLI)   PASSED
-tests/test_edge_cases_and_adapters.py (15 tests: SDK adapters, boundary/worker/API/CLI edge cases) PASSED
+tests/test_edge_cases_and_adapters.py (17 tests: SDK adapters, boundary/worker/API/CLI/SSRF edge cases) PASSED
 
-======================== 46 passed, 1 warning in 2.92s ========================
+======================== 48 passed, 1 warning in 3.12s ========================
 ```
 
 ### Real Docker Sandbox Execution Evidence (`python -m app.cli assess`)
